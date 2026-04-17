@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Blog{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-6 py-20">
+    <a href="/blog" class="inline-flex items-center text-sm font-bold text-slate-400 hover:text-indigo-600 transition mb-10">
+        ← Back to Blog
+    </a>
+
+    <div class="mb-6">
+        <span class="text-xs font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+            {{ post.date.strftime('%B %d, %Y') }}
+        </span>
+    </div>
+
+    <h1 class="text-5xl font-black tracking-tight text-slate-900 mb-10 leading-tight">
+        {{ post.title }}
+    </h1>
+
+    <div class="prose prose-slate max-w-none text-lg leading-relaxed text-slate-600 whitespace-pre-line">
+        {{ post.content }}
+    </div>
+</div>
+{% endblock %}

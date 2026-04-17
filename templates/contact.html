@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Contact | Portfolio{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-6 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+
+        <!-- Text Content -->
+        <div>
+            <h1 class="text-6xl font-black tracking-tight text-slate-900 mb-8 leading-tight">
+                Let's build <br> something <span class="text-indigo-600 underline decoration-indigo-200">Great</span>.
+            </h1>
+            <p class="text-xl text-slate-500 font-medium leading-relaxed mb-10">
+                Interested in working together or just want to say hi? Drop a message and I'll get back to you within 24 hours.
+            </p>
+
+            <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center text-xl">📍</div>
+                    <p class="font-bold text-slate-700">Remote / Worldwide</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center text-xl">📧</div>
+                    <p class="font-bold text-slate-700">admin@yourdomain.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl shadow-slate-200/50 border border-slate-100">
+            <form action="/contact" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Your Name</label>
+                    <input type="text" name="name" required placeholder="John Doe"
+                           class="w-full p-5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Email Address</label>
+                    <input type="email" name="email" required placeholder="john@example.com"
+                           class="w-full p-5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase text-slate-400 mb-2 ml-1">Message</label>
+                    <textarea name="message" rows="5" required placeholder="Describe your project..."
+                              class="w-full p-5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold"></textarea>
+                </div>
+                <button type="submit"
+                        class="w-full py-6 bg-slate-900 text-white rounded-3xl font-black text-xl hover:bg-indigo-600 shadow-xl transition-all active:scale-[0.98]">
+                    Send Message
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

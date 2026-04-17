@@ -1,0 +1,70 @@
+/* Apply modern, global styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern Font */
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); /* Subtle Gradient Background */
+    color: #e2e8f0; /* Lighter text for better contrast */
+    margin: 0;
+    min-height: 100vh;
+}
+
+nav {
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent */
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    padding: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+a {
+    color: #38bdf8; /* Brighter link color */
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #f0f9ff;
+    text-shadow: 0 0 10px #38bdf8;
+}
+
+.container {
+    padding: 40px;
+}
+
+/* Updated Card with Gradient Border Animation */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+/* Keyframes for soft floating animation */
+/* Ball-like Bouncing Animation */
+@keyframes bounceBall {
+    0%, 100% { 
+        transform: translateY(0) scale(1); 
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% { 
+        /* Moves up 50px and grows 10% */
+
+        transform: translateY(-100px) scale(1.05); /* High bounce */
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+    
+}
+
+.animate-float-image {
+    display: inline-block !important; /* Required for transform to work on images */
+    animation: bounceBall 5s infinite;
+    will-change: transform;
+}

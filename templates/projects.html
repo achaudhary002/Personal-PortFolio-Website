@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Projects | Portfolio{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-20">
+    <h1 class="text-5xl font-black mb-16 tracking-tight">Engineering Work.</h1>
+
+    {% if projects %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for project in projects %}
+        <div class="group bg-white rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden hover:shadow-2xl transition-all duration-300">
+            {% if project.image and project.image != 'default.png' %}
+            <img src="{{ url_for('static', filename='uploads/images/' + project.image) }}"
+                 alt="{{ project.title }}" class="w-full h-56 object-cover">
+            {% else %}
+            <div class="w-full h-56 bg-gradient-to-br from-indigo-50 to-slate-100 flex items-center justify-center text-6xl">💻</div>
+            {% endif %}
+            <div class="p-8">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full">{{ project.tech }}</span>
+                <h3 class="text-xl font-bold mt-4 mb-3 text-slate-800">{{ project.title }}</h3>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 line-clamp-3">{{ project.description }}</p>
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank"
+                   class="text-indigo-600 font-bold text-xs uppercase tracking-widest hover:underline">
+                    Explore Repo →
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-20 bg-slate-50 rounded-[2.5rem] border border-dashed border-slate-200">
+        <p class="text-slate-400 font-bold italic text-lg">No projects yet. Add some from the admin dashboard.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

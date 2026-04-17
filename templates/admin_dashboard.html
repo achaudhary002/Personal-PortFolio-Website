@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Admin{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-6 py-20">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-12 flex-wrap gap-4">
+        <h1 class="text-4xl font-black tracking-tight">Site CMS</h1>
+        <div class="flex gap-3 flex-wrap">
+            <a href="/admin/sync"
+               class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition">
+                🔄 Sync GitHub Repos
+            </a>
+            <a href="/admin/logout"
+               class="bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-bold text-sm hover:bg-slate-200 transition">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- ── Hero Settings ─────────────────────────────────────────────────── -->
+    <section class="mb-12">
+        <form action="/admin/update-home" method="POST" enctype="multipart/form-data" class="space-y-8">
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+                <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">Update Home Content</h3>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase mb-2">Main Title</label>
+                        <input type="text" name="hero_title" value="{{ settings.hero_title }}"
+                               class="w-full p-5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition-all font-bold text-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase mb-2">Sub-Headline</label>
+                        <textarea name="hero_subtitle" rows="3"
+                                  class="w-full p-5 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition-all font-medium text-lg">{{ settings.hero_subtitle }}</textarea>
+                    </div>
+                    <div class="flex items-center gap-6 p-4 bg-slate-50 rounded-2xl flex-wrap">
+                        {% if settings.hero_image and settings.hero_image != 'default.png' %}
+                        <img src="{{ url_for('static', filename='uploads/images/' + settings.hero_image) }}"
+                             class="w-20 h-20 rounded-2xl object-cover border-4 border-white shadow-md">
+                        {% else %}
+                        <div class="w-20 h-20 rounded-2xl bg-indigo-100 flex items-center justify-center text-3xl border-4 border-white shadow-md">👤</div>
+                        {% endif %}
+                        <div>
+                            <label class="block text-xs font-black text-slate-400 uppercase mb-2">Change Image</label>
+                            <input type="file" name="hero_image" accept="image/*"
+                                   class="text-sm font-bold text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-indigo-50 file:text-indigo-600 cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit"
+                    class="w-full py-6 bg-slate-900 text-white rounded-3xl font-black text-xl hover:bg-indigo-600 shadow-2xl transition-all">
+                SAVE CHANGES TO PRODUCTION
+            </button>
+        </form>
+    </section>
+
+    <!-- ── Add Project ───────────────────────────────────────────────────── -->
+    <section class="mb-12">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">Add New Project</h3>
+            <form action="/admin/project/add" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Title *</label>
+                    <input type="text" name="title" required placeholder="My Awesome Project"
+                           class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Tech / Language</label>
+                    <input type="text" name="tech" placeholder="Python, React…"
+                           class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-bold">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Description</label>
+                    <textarea name="description" rows="3" placeholder="What does this project do?"
+                              class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-medium"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">GitHub URL</label>
+                    <input type="url" name="github" placeholder="https://github.com/…"
+                           class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Project Image</label>
+                    <input type="file" name="image" accept="image/*"
+                           class="text-sm font-bold text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-indigo-50 file:text-indigo-600 cursor-pointer mt-2">
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit"
+                            class="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-lg hover:bg-indigo-700 shadow-lg transition">
+                        + Add Project
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ── Existing Projects ─────────────────────────────────────────────── -->
+    {% if projects %}
+    <section class="mb-12">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">Manage Projects ({{ projects|length }})</h3>
+            <div class="space-y-4">
+                {% for p in projects %}
+                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl flex-wrap">
+                    {% if p.image and p.image != 'default.png' %}
+                    <img src="{{ url_for('static', filename='uploads/images/' + p.image) }}"
+                         class="w-14 h-14 rounded-xl object-cover flex-shrink-0">
+                    {% else %}
+                    <div class="w-14 h-14 rounded-xl bg-indigo-100 flex items-center justify-center text-2xl flex-shrink-0">💻</div>
+                    {% endif %}
+                    <div class="flex-grow min-w-0">
+                        <p class="font-bold text-slate-800 truncate">{{ p.title }}</p>
+                        <p class="text-xs text-slate-400 font-medium">{{ p.tech }}</p>
+                    </div>
+                    <a href="/admin/project/delete/{{ p.id }}"
+                       onclick="return confirm('Delete {{ p.title }}?')"
+                       class="text-red-500 text-xs font-black uppercase tracking-wider hover:text-red-700 flex-shrink-0">
+                        Delete
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ── Add Blog Post ─────────────────────────────────────────────────── -->
+    <section class="mb-12">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">Publish Blog Post</h3>
+            <form action="/admin/blog/add" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Title *</label>
+                    <input type="text" name="title" required placeholder="My New Post"
+                           class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase mb-2">Content *</label>
+                    <textarea name="content" rows="8" required placeholder="Write your post here…"
+                              class="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none focus:border-indigo-500 transition font-medium"></textarea>
+                </div>
+                <button type="submit"
+                        class="w-full py-5 bg-indigo-600 text-white rounded-2xl font-black text-lg hover:bg-indigo-700 shadow-lg transition">
+                    Publish Post
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ── Existing Blog Posts ───────────────────────────────────────────── -->
+    {% if blogs %}
+    <section class="mb-12">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">Manage Blog Posts ({{ blogs|length }})</h3>
+            <div class="space-y-4">
+                {% for b in blogs %}
+                <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl flex-wrap">
+                    <div class="flex-grow min-w-0">
+                        <p class="font-bold text-slate-800">{{ b.title }}</p>
+                        <p class="text-xs text-slate-400 font-medium">{{ b.date.strftime('%B %d, %Y') }}</p>
+                    </div>
+                    <a href="/admin/blog/delete/{{ b.id }}"
+                       onclick="return confirm('Delete this post?')"
+                       class="text-red-500 text-xs font-black uppercase tracking-wider hover:text-red-700 flex-shrink-0">
+                        Delete
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ── Contact Messages ──────────────────────────────────────────────── -->
+    <section>
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold mb-8 text-indigo-600 uppercase tracking-widest">
+                Contact Messages ({{ contacts|length }})
+            </h3>
+            {% if contacts %}
+            <div class="space-y-6">
+                {% for c in contacts %}
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="flex justify-between items-start flex-wrap gap-2 mb-3">
+                        <div>
+                            <p class="font-bold text-slate-800">{{ c.name }}</p>
+                            <p class="text-sm text-indigo-600 font-medium">{{ c.email }}</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs text-slate-400 font-medium">{{ c.date.strftime('%b %d, %Y') }}</span>
+                            <a href="/admin/contact/delete/{{ c.id }}"
+                               onclick="return confirm('Delete this message?')"
+                               class="text-red-500 text-xs font-black uppercase tracking-wider hover:text-red-700">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">{{ c.message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-slate-400 font-medium italic text-center py-8">No contact messages yet.</p>
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

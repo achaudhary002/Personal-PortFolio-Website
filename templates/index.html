@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Home | Portfolio{% endblock %}
+{% block content %}
+
+<section class="max-w-5xl mx-auto px-6 py-24 flex flex-col items-center text-center">
+
+ <div class="mb-16 relative group">
+    <!-- Background Glow -->
+    <div class="absolute inset-0 bg-indigo-400 rounded-[3rem] blur-3xl opacity-20 group-hover:opacity-40 transition duration-500 animate-pulse"></div>
+    
+    <!-- NEW ANIMATION WRAPPER -->
+    <div class="animate-bounce-ball">
+        {% if settings.hero_image and settings.hero_image != 'default.png' %}
+            <img src="{{ url_for('static', filename='uploads/images/' + settings.hero_image) }}"
+                 alt="Hero"
+                 class="relative w-64 h-64 md:w-80 md:h-80 rounded-[3rem] object-cover shadow-2xl border-[12px] border-white">
+        {% else %}
+            <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-[3rem] bg-indigo-100 flex items-center justify-center shadow-2xl border-[12px] border-white text-8xl">
+                👨‍💻
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+    <h1 class="text-6xl md:text-8xl font-black tracking-tight text-slate-900 mb-6">
+        {{ settings.hero_title }}
+    </h1>
+
+    <p class="text-xl md:text-2xl text-slate-500 max-w-2xl leading-relaxed mb-12 font-medium">
+        {{ settings.hero_subtitle }}
+    </p>
+
+    <div class="flex gap-4 flex-wrap justify-center">
+        <a href="/projects" class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-black text-lg shadow-xl shadow-indigo-100 transition hover:-translate-y-1">
+            View Projects
+        </a>
+        <a href="/contact" class="bg-white border border-slate-200 px-10 py-4 rounded-2xl font-black text-lg hover:bg-slate-50 transition">
+            Contact Me
+        </a>
+    </div>
+
+    {% if projects %}
+    <div class="mt-24 w-full text-left">
+        <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-10">Featured Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in projects %}
+            <div class="bg-white rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300">
+                {% if project.image and project.image != 'default.png' %}
+                <img src="{{ url_for('static', filename='uploads/images/' + project.image) }}"
+                     alt="{{ project.title }}" class="w-full h-48 object-cover">
+                {% else %}
+                <div class="w-full h-48 bg-gradient-to-br from-indigo-50 to-slate-100 flex items-center justify-center text-5xl">💻</div>
+                {% endif %}
+                <div class="p-6">
+                    <span class="text-xs font-black uppercase tracking-widest text-indigo-500 bg-indigo-50 px-2 py-1 rounded-full">{{ project.tech }}</span>
+                    <h3 class="text-lg font-bold mt-3 mb-2 text-slate-800">{{ project.title }}</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed line-clamp-3 mb-4">{{ project.description }}</p>
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="text-indigo-600 font-bold text-xs uppercase tracking-widest hover:underline">
+                        Explore Github Repo →
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

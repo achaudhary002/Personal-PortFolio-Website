@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CMS Portfolio{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    /* THE BOUNCE ANIMATION */
+    @keyframes ballBounce {
+        0%, 100% { 
+            transform: translateY(0) scale(1); 
+            animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        50% { 
+            transform: translateY(-40px) scale(1.05); /* Moves up 60px */
+            animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+    }
+
+    .animate-bounce-ball {
+        display: block !important;
+        animation: ballBounce 3.5s infinite !important;
+        position: relative;
+        z-index: 20
+    }
+
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+
+
+</head>
+<body class="bg-[#fcfcfd] text-slate-900 flex flex-col min-h-screen">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="fixed top-4 right-4 z-[100] space-y-2">
+          {% for category, message in messages %}
+            <div class="px-6 py-4 rounded-2xl shadow-lg font-bold text-sm
+                        {% if category == 'error' %}bg-red-500 text-white
+                        {% else %}bg-emerald-500 text-white{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="text-2xl font-black tracking-tighter text-indigo-600">PORTFOLIO.</a>
+            <div class="flex items-center space-x-8 text-sm font-bold text-slate-500 uppercase tracking-widest">
+                <a href="/" class="hover:text-indigo-600 transition">Home</a>
+                <a href="/projects" class="hover:text-indigo-600 transition">Projects</a>
+                <a href="/blog" class="hover:text-indigo-600 transition">Blog</a>
+                <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+                <a href="/login" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl hover:bg-indigo-600 transition">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-12 border-t border-slate-100 text-center">
+        <p class="text-slate-400 text-sm font-medium">© 2026 Fully Dynamic CMS Portfolio</p>
+    </footer>
+</body>
+</html>

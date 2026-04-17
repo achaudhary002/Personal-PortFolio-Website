@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Blog | Portfolio{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-20">
+    <div class="mb-16">
+        <h1 class="text-5xl font-black tracking-tight text-slate-900 mb-4">The Blog</h1>
+        <p class="text-xl text-slate-500 font-medium">Thoughts, tutorials, and engineering insights.</p>
+    </div>
+
+    <div class="space-y-16">
+        {% for post in blogs %}
+        <article class="group">
+            <div class="flex items-center gap-4 mb-4">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                    {{ post.date.strftime('%B %d, %Y') }}
+                </span>
+                <div class="h-px flex-grow bg-slate-100"></div>
+            </div>
+
+            <h2 class="text-3xl font-black text-slate-900 mb-4 group-hover:text-indigo-600 transition-colors">
+                {{ post.title }}
+            </h2>
+
+            <p class="text-slate-500 leading-relaxed text-lg mb-6 line-clamp-3">
+                {{ post.content }}
+            </p>
+
+            <a href="/blog/{{ post.id }}" class="inline-flex items-center font-bold text-slate-900 hover:gap-3 transition-all">
+                Read Full Article <span class="ml-2 text-indigo-600">→</span>
+            </a>
+        </article>
+        {% endfor %}
+
+        {% if not blogs %}
+        <div class="text-center py-20 bg-slate-50 rounded-[2.5rem] border border-dashed border-slate-200">
+            <p class="text-slate-400 font-bold italic text-lg">No blog posts yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
